@@ -11,6 +11,7 @@ function App() {
   const [eclipse, setEclipse] = useState<LocalSolarEclipse>()
   const [calculationError, setCalculationError] = useState(false)
   const [timeJump, setTimeJump] = useState(false)
+  const [useUtc, setUseUtc] = useState(false)
 
   const calculateForLocation = useCallback((coordinates: ObserverLocation) => {
     try {
@@ -43,7 +44,12 @@ function App() {
         <aside className="atlas-results" aria-live="polite">
           {eclipse && location ? (
             <>
-              <EclipseResultCard eclipse={eclipse} location={location} />
+              <EclipseResultCard
+                eclipse={eclipse}
+                location={location}
+                timeZone={useUtc ? 'UTC' : undefined}
+                onToggleTimeZone={() => setUseUtc((current) => !current)}
+              />
               <button className="time-jump-button" type="button" onClick={() => setTimeJump(true)}>Jump to eclipse</button>
             </>
           ) : calculationError && location ? (

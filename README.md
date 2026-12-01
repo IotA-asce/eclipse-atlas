@@ -48,7 +48,7 @@ Eclipse Atlas is a browser-based astronomy experience built around an interactiv
 
 ## Scientific model and visual model
 
-Eclipse calculations use [Astronomy Engine](https://github.com/cosinekitty/astronomy) in the browser. The service validates coordinates and searches forward until a partial, peak, or end phase is above the observer’s horizon. The result card identifies the browser time zone used for the peak and all phase times.
+Eclipse calculations use [Astronomy Engine](https://github.com/cosinekitty/astronomy) in the browser. The service validates coordinates and searches forward until a partial, peak, or end phase is above the observer’s horizon. The result card shows the peak and all phase times in your browser’s time zone by default. Select **Show in UTC** to switch to UTC for the rest of your visit, or select it again to return to browser time.
 
 The Time Jump is intentionally a **visual interpretation**, not a survey-grade reconstruction of an observing site. The displayed Sun and Moon use topocentric directions for the simulated observer time; their screen-friendly discs, perceptual horizon cue, terrain, ocean, clouds, vessel behavior, and sky are real-time render approximations. They do not alter the eclipse calculation or its contact times.
 

@@ -5,6 +5,7 @@ import type { LocalSolarEclipse, ObserverLocation } from '../features/eclipse/ty
 interface EclipseResultCardProps extends PresentationOptions {
   eclipse: LocalSolarEclipse
   location: ObserverLocation
+  onToggleTimeZone?: () => void
 }
 
 interface ResultRowProps {
@@ -20,13 +21,20 @@ const ResultRow = ({ term, children }: ResultRowProps) => (
 )
 
 /** Displays a calculation result; decorative celestial visuals never affect this data. */
-export const EclipseResultCard = ({ eclipse, location, locale, timeZone }: EclipseResultCardProps) => {
+export const EclipseResultCard = ({ eclipse, location, locale, timeZone, onToggleTimeZone }: EclipseResultCardProps) => {
   const result = presentEclipse(eclipse, location, { locale, timeZone })
 
   return (
     <section aria-labelledby="eclipse-result-heading">
       <h2 id="eclipse-result-heading">Next visible solar eclipse</h2>
-      <p>All times shown in {result.timeZone}.</p>
+      <div className="eclipse-result-time-zone">
+        <p>All times shown in {result.timeZone}.</p>
+        {onToggleTimeZone && (
+          <button type="button" aria-pressed={timeZone === 'UTC'} onClick={onToggleTimeZone}>
+            Show in UTC
+          </button>
+        )}
+      </div>
       <dl>
         <ResultRow term="Location">{result.coordinates}</ResultRow>
         <ResultRow term="Eclipse type">{result.type}</ResultRow>

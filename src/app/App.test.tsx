@@ -71,10 +71,14 @@ it('opens the deferred observer view and retains the selected result on exit', a
   expect(screen.getByRole('button', { name: 'Jump to eclipse' })).toBeVisible()
 })
 
-it('uses typed coordinates for calculation retry and retains them after Time Jump', async () => {
+it('retains typed coordinates and UTC through calculation retry and Time Jump', async () => {
   findNextLocalSolarEclipse.mockClear()
-  findNextLocalSolarEclipse.mockImplementationOnce(() => { throw new Error('fixture failure') }).mockReturnValue(eclipse)
+  findNextLocalSolarEclipse.mockReturnValue(eclipse)
   render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Select New York' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Show in UTC' }))
+  expect(findNextLocalSolarEclipse).toHaveBeenCalledTimes(1)
+  findNextLocalSolarEclipse.mockImplementationOnce(() => { throw new Error('fixture failure') })
   fireEvent.click(screen.getByRole('button', { name: 'Enter coordinates' }))
   fireEvent.change(screen.getByLabelText('Latitude (° north)'), { target: { value: '-33.8688' } })
   fireEvent.change(screen.getByLabelText('Longitude (° east)'), { target: { value: '151.2093' } })
@@ -82,6 +86,7 @@ it('uses typed coordinates for calculation retry and retains them after Time Jum
   expect(findNextLocalSolarEclipse).toHaveBeenLastCalledWith({ latitude: -33.8688, longitude: 151.2093 })
   expect(screen.getByRole('alert')).toHaveTextContent('We could not read this horizon')
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(screen.getByText('All times shown in UTC.')).toBeVisible()
   const result = screen.getByRole('region', { name: 'Next visible solar eclipse' }).textContent
   fireEvent.click(screen.getByRole('button', { name: 'Jump to eclipse' }))
   fireEvent.click(await screen.findByRole('button', { name: 'Exit simulation' }))

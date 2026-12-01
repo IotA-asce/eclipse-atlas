@@ -2,7 +2,7 @@ import { expect, test } from 'playwright/test'
 
 test.use({ timezoneId: 'Pacific/Auckland' })
 
-test('globe and coordinate selection show eclipse results in the browser time zone', async ({ page }) => {
+test('globe and coordinate selection allow switching eclipse results between browser time and UTC', async ({ page }) => {
   await page.goto('/')
 
   const canvas = page.locator('canvas')
@@ -20,8 +20,25 @@ test('globe and coordinate selection show eclipse results in the browser time zo
   await page.getByLabel('Longitude (° east)').fill('-74.006')
   await page.getByRole('button', { name: 'Choose this point' }).click()
   await expect(result.getByText('40.71° N, 74.01° W')).toBeVisible()
-  await expect(result.getByText('All times shown in Pacific/Auckland.')).toBeVisible()
+  const browserZone = result.getByText('All times shown in Pacific/Auckland.')
+  await expect(browserZone).toBeVisible()
+  const peak = result.locator('dd').nth(2)
+  const partialPhase = result.locator('dd').nth(4)
+  const browserPeak = await peak.innerText()
+  const browserPartialPhase = await partialPhase.innerText()
+  const utcToggle = result.getByRole('button', { name: 'Show in UTC' })
+  await utcToggle.click()
+  await expect(utcToggle).toHaveAttribute('aria-pressed', 'true')
+  await expect(result.getByText('All times shown in UTC.')).toBeVisible()
+  await expect(peak).not.toHaveText(browserPeak)
+  await expect(partialPhase).not.toHaveText(browserPartialPhase)
   await page.getByRole('button', { name: 'Jump to eclipse' }).click()
   await expect(page.getByRole('main', { name: 'Eclipse time jump simulation' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Exit simulation' })).toBeVisible()
+  await page.getByRole('button', { name: 'Exit simulation' }).click()
+  await expect(result.getByText('All times shown in UTC.')).toBeVisible()
+  await utcToggle.click()
+  await expect(utcToggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(browserZone).toBeVisible()
+  await expect(peak).toHaveText(browserPeak)
+  await expect(partialPhase).toHaveText(browserPartialPhase)
 })

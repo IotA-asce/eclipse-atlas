@@ -61,6 +61,11 @@ h1 { margin-bottom: 0.8rem; font-size: clamp(3.25rem, 8vw, 6.5rem); line-height:
 .atlas-results { position: fixed; z-index: 2; right: clamp(1.25rem, 3vw, 3rem); bottom: clamp(1.25rem, 3vw, 3rem); width: min(27rem, calc(100vw - 2.5rem)); animation: emerge 800ms 200ms ease-out both; }
 .atlas-results section { padding: clamp(1.4rem, 3vw, 2.4rem); border: 1px solid rgb(255 219 150 / 18%); background: linear-gradient(145deg, rgb(18 29 42 / 88%), rgb(5 12 23 / 88%)); box-shadow: 1.5rem 1.5rem 4rem rgb(0 0 0 / 20%); }
 .atlas-results h2 { margin-bottom: 1.4rem; font-size: clamp(2rem, 3vw, 3rem); line-height: 0.98; }
+.eclipse-result-time-zone { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-bottom: 1rem; }
+.eclipse-result-time-zone p { margin: 0; }
+.eclipse-result-time-zone button { padding: 0.35rem 0.6rem; border: 1px solid rgb(207 237 249 / 35%); background: #102232; color: #eaf7ff; cursor: pointer; }
+.eclipse-result-time-zone button:hover, .eclipse-result-time-zone button[aria-pressed="true"] { border-color: #68d0ff; color: #b4e9ff; }
+.eclipse-result-time-zone button:focus-visible { outline: 3px solid #d5effd; outline-offset: 3px; }
 .atlas-results dl { margin: 0; }
 .atlas-results dl > div { display: grid; grid-template-columns: minmax(6rem, 0.8fr) minmax(0, 1.2fr); gap: 0.8rem; padding: 0.85rem 0; border-top: 1px solid rgb(218 233 241 / 12%); }
 .atlas-results dt { color: #9fb3c0; font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; }
