@@ -3,11 +3,16 @@ import { expect, test } from 'playwright/test'
 test.use({ timezoneId: 'Pacific/Auckland' })
 
 test('globe and coordinate selection allow switching eclipse results between browser time and UTC', async ({ page }) => {
+  const earthTextureRequests: string[] = []
+  page.on('request', request => {
+    if (request.url().includes('/textures/earth-blue-marble-')) earthTextureRequests.push(request.url())
+  })
   await page.goto('/')
 
   const canvas = page.locator('canvas')
   await expect(canvas).toBeVisible()
   await expect(page.getByText('Loading Earth map…')).toBeHidden({ timeout: 15_000 })
+  expect(earthTextureRequests.map(url => new URL(url).pathname)).toEqual(['/textures/earth-blue-marble-2048.png'])
 
   const box = await canvas.boundingBox()
   if (!box) throw new Error('The globe canvas did not have a visible bounding box.')

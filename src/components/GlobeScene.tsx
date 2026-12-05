@@ -22,7 +22,7 @@ const MOON_RADIUS = EARTH_RADIUS * 0.2727
 const SUN_RADIUS = EARTH_RADIUS * 109.1
 const EARTH_RADIUS_KM = 6371
 const MEAN_MOON_DISTANCE = EARTH_RADIUS * 60.27
-const EARTH_MAP_URL = '/textures/earth-blue-marble-5400.png'
+const EARTH_MAP_URL = '/textures/earth-blue-marble-2048.png'
 const MOON_MAP_URL = '/textures/moon-lroc-color-2k.jpg'
 const BORDER_DATA_URL = '/data/ne_110m_admin_0_boundary_lines_land.geojson'
 

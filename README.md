@@ -98,7 +98,7 @@ public/
 
 ## Data and attribution
 
-- Earth surface: [NASA Blue Marble Next Generation](https://svs.gsfc.nasa.gov/12564/) (2004 topography, 5400 × 2700), rendered locally as an sRGB equirectangular texture.
+- Earth surface: [NASA Blue Marble Next Generation](https://svs.gsfc.nasa.gov/12564/) (2004 topography, 2048 × 1024), rendered locally as an sRGB equirectangular texture. A higher-resolution 5400 × 2700 source image remains bundled for offline reuse.
 - Country boundaries: [Natural Earth](https://www.naturalearthdata.com/) Admin 0 boundary lines, public domain.
 - Land relief: [NASA/ASTER Global Digital Elevation Map](https://commons.wikimedia.org/wiki/File:GDEM_elevation_map_3600x1800.png), public domain.
 - Moon texture: [NASA SVS CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/), based on Lunar Reconnaissance Orbiter imagery.
